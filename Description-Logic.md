@@ -5,31 +5,31 @@ Description Logic (DL) provides a formal notation and set of semantics for descr
 |--------|:--------:|
 | Top    |   ⊤      |
 | Bottom |   ⊥      |
-| Conjunction | $\mathcal{C \sqcap D}$ |
-| Disjunction | $\mathcal{C \sqcup D}$ |
-| Negation    | $\mathcal{\neg C}$    |
-| Existential restriction | $\mathcal{\exists r.C}$ |
-| Value restriction | $\mathcal{\forall r.C}$ |
-| Self restriction | $\mathcal{\exists r.\text{Self}}$ |
-| Unqualified number restriction | $\mathcal{(\leq n\ r)}$ <br> $\mathcal{(\geq n\ r)}$ |
-| Qualified number restriction | $\mathcal{(\leq n\ r.C)}$ <br> $\mathcal{(\geq n\ r.C)}$ |
-| Nominal | $\mathcal{\{a\}}$ |
-| Role value map | $\mathcal{r ⊑ s}$ |
-| Predicate restriction | $\mathcal{\exists c_1,\dots,c_k.P}$ |
-| Role composition | $\mathcal{r\circ s}$ |
-| Inverse role | $\mathcal{r^-}$ |
-| Feature chain | $\mathcal{g_1\cdots g_n h}$ |
-| General Concept Inclusion | $\mathcal{C ⊑ D}$ |
-| Concept Definition | $\mathcal{A \equiv C}$ |
-| Role inclusion | $\mathcal{r ⊑ s}$ |
-| Role disjointness | Disj($\mathcal{r,s}$) |
-| Role transitivity | Trans($\mathcal{r,s}$) |
-| Role functionality | Func($\mathcal{r,s}$) |
-| Role reflexivity | Ref($\mathcal{r,s}$) |
-| Role irreflexivity | Irref($\mathcal{r,s}$) |
-| Role symmetry | Sym($\mathcal{r,s}$) |
-| Role antisymmetry | Asym($\mathcal{r,s}$) |
-| Concept assertion | $\mathcal{a:C}$ |
-| Role assertion    | $\mathcal{(a,b):r}$ |
+| Conjunction | _C_ ⊓ _D_ |
+| Disjunction | _C_ ⊔ _D_ |
+| Negation    | ¬<i>C</i>    |
+| Existential restriction | ∃<i>r.C</i> |
+| Value restriction | ∀<i>r.C</i> |
+| Self restriction | ∃<i>r</i>.Self |
+| Unqualified number restriction | (≤<i>n r</i>) <br> (≥<i>n r</i>) |
+| Qualified number restriction | (≤<i>n r.C</i>) <br> (≥<i>n r.C</i>) |
+| Nominal | {<i>a</i>} |
+| Role value map | _r_ ⊑ _s_ |
+| Predicate restriction | ∃<i>c<sub>1</sub></i>,…,<i>c<sub>k</sub>.P</i> |
+| Role composition | _r_ ∘ _s_ |
+| Inverse role | <i>r</i>⁻ |
+| Feature chain | <i>g<sub>1</sub>⋯g<sub>n</sub>h</i> |
+| General Concept Inclusion | _C_ ⊑ _D_ |
+| Concept Definition | _A_ ≡ _C_ |
+| Role inclusion | _r_ ⊑ _s_ |
+| Role disjointness | Disj(<i>r,s</i>) |
+| Role transitivity | Trans(<i>r,s</i>) |
+| Role functionality | Func(<i>r,s</i>) |
+| Role reflexivity | Ref(<i>r,s</i>) |
+| Role irreflexivity | Irref(<i>r,s</i>) |
+| Role symmetry | Sym(<i>r,s</i>) |
+| Role antisymmetry | Asym(<i>r,s</i>) |
+| Concept assertion | <i>a</i>:<i>C</i> |
+| Role assertion    | (<i>a,b</i>):<i>r</i> |
 
 All of the above notation is supported in DLe.
