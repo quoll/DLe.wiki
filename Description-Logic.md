@@ -31,3 +31,5 @@ Description Logic (DL) provides a formal notation and set of semantics for descr
 | Role antisymmetry | Asym($\mathcal{r,s}$) |
 | Concept assertion | $\mathcal{a:C}$ |
 | Role assertion    | $\mathcal{(a,b):r}$ |
+
+All of the above notation is supported in DLe.
