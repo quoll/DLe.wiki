@@ -17,7 +17,7 @@ Description Logic (DL) provides a formal notation and set of semantics for descr
 | Role value map | _r_ ⊑ _s_ |
 | Predicate restriction | ∃<i>c<sub>1</sub></i>,…,<i>c<sub>k</sub>.P</i> |
 | Role composition | _r_ ∘ _s_ |
-| Inverse role | <i>r</i>⁻ |
+| Inverse role | <i>r⁻</i> |
 | Feature chain | <i>g<sub>1</sub>⋯g<sub>n</sub>h</i> |
 | General Concept Inclusion | _C_ ⊑ _D_ |
 | Concept Definition | _A_ ≡ _C_ |
