@@ -18,7 +18,7 @@ Description Logic (DL) provides a formal notation and set of semantics for descr
 | Predicate restriction | ∃<i>c<sub>1</sub></i>,…,<i>c<sub>k</sub>.P</i> |
 | Role composition | _r_ ∘ _s_ |
 | Inverse role | <i>r⁻</i> |
-| Feature chain | <i>g<sub>1</sub>⋯g<sub>n</sub>h</i> |
+| Feature chain | <i>g<sub>1</sub>⋯g<sub>n</sub>h</i> &nbsp; &nbsp; <sup>❇︎</sup> |
 | General Concept Inclusion | _C_ ⊑ _D_ |
 | Concept Definition | _A_ ≡ _C_ |
 | Role inclusion | _r_ ⊑ _s_ |
@@ -33,3 +33,9 @@ Description Logic (DL) provides a formal notation and set of semantics for descr
 | Role assertion    | (<i>a,b</i>):<i>r</i> |
 
 All of the above notation is supported in DLe.
+
+<sup>❇︎</sup> The default feature chain syntax simply concatenates properties. This won't work for general properties:  
+e.g. `parentsiblingchildname ⊑ cousinName`
+
+Instead, the composition character `∘` is also used for chains:  
+`parent ∘ sibling ∘ child ∘ name ⊑ cousinName`
