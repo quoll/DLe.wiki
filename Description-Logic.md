@@ -23,12 +23,12 @@ Description Logic (DL) provides a formal notation and set of semantics for descr
 | Concept Definition | _A_ ≡ _C_ |
 | Role inclusion | _r_ ⊑ _s_ |
 | Role disjointness | Disj(<i>r,s</i>) |
-| Role transitivity | Trans(<i>r,s</i>) |
-| Role functionality | Func(<i>r,s</i>) |
-| Role reflexivity | Ref(<i>r,s</i>) |
-| Role irreflexivity | Irref(<i>r,s</i>) |
-| Role symmetry | Sym(<i>r,s</i>) |
-| Role antisymmetry | Asym(<i>r,s</i>) |
+| Role transitivity | Trans(<i>r</i>) |
+| Role functionality | Func(<i>r</i>) |
+| Role reflexivity | Ref(<i>r</i>) |
+| Role irreflexivity | Irref(<i>r</i>) |
+| Role symmetry | Sym(<i>r</i>) |
+| Role antisymmetry | Asym(<i>r</i>) |
 | Concept assertion | <i>a</i>:<i>C</i> |
 | Role assertion    | (<i>a,b</i>):<i>r</i> |
 
@@ -39,3 +39,4 @@ e.g. `parentsiblingchildname ⊑ cousinName`
 
 Instead, the composition character `∘` is also used for chains:  
 `parent ∘ sibling ∘ child ∘ name ⊑ cousinName`
+
