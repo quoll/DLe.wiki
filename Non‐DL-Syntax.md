@@ -26,4 +26,26 @@ The above definition syntaxes are not formal, but instead will be understood in 
 ## Annotations
 DLe accepts the following annotations:
 
-_TODO_
+### @label entity "text"
+Set the display name of the entity.
+
+### @doc entity "text"
+Provides a description of the entity.
+
+### @ann entity annotation-property "text"
+Annotates the entity using the given property set to the text.
+
+### @db entity "name"
+Indicates the the entity appears in a database, using the provided name.
+
+### @storage entity "name"
+Provides details of database storage. Provides hints when using the entity in queries.
+
+### @prefix prefix: <namespace>
+Declares a prefix for an OWL ontology.
+
+### @import IRI
+Imports an ontology, addressed by IRI.
+
+### @ontology IRI
+Sets the IRI of the current ontology.
