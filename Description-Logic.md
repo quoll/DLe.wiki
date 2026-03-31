@@ -11,8 +11,8 @@ Description Logic (DL) provides a formal notation and set of semantics for descr
 | Existential restriction | ∃<i>r.C</i> |
 | Value restriction | ∀<i>r.C</i> |
 | Self restriction | ∃<i>r</i>.Self |
-| Unqualified number restriction | (≤<i>n r</i>) <br> (≥<i>n r</i>) |
-| Qualified number restriction | (≤<i>n r.C</i>) <br> (≥<i>n r.C</i>) |
+| Unqualified number restriction | (≤<i>n r</i>) <br> (≥<i>n r</i>) <br> (=<i>n r</i>) |
+| Qualified number restriction | (≤<i>n r.C</i>) <br> (≥<i>n r.C</i>) <br> (=<i>n r.C</i>) |
 | Nominal | {<i>a</i>} |
 | Role value map | _r_ ⊑ _s_ |
 | Predicate restriction | ∃<i>c<sub>1</sub></i>,…,<i>c<sub>k</sub>.P</i> |
