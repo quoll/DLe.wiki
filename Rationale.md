@@ -51,11 +51,11 @@ LLMs understand many languages, any of which could be used to describe the struc
 
 Most LLM communication today is expressed via prose. However, human languages often have redundancy and ambiguity. This aligns well for certain types of communication, but can lead to inaccuracy when expressing data structure.
 
-Juan Sequeda, Dean Allemang, and Bryon Jacob noted that [even naïve OWL provided greater accuracy than DDL](https://arxiv.org/abs/2311.07509) when generating queries for data. Juan and Dean also went to [demonstrate that a more careful approach](https://arxiv.org/abs/2405.11706) can improve the accuracy further. This suggests that description logics, such as the one encoded in OWL are better aligned with data access than the more structural and storage definitions described in DDL.
+[Sequeda et al.](https://arxiv.org/abs/2311.07509) noted that even naïve OWL provided greater accuracy than DDL when generating queries for data. Sequeda and Allemang also went to [demonstrate that a more careful approach](https://arxiv.org/abs/2405.11706) can improve the accuracy further. This suggests that description logics, such as the one encoded in OWL are better aligned with data access than the more structural and storage definitions described in DDL.
 
 As the name suggests, "Description Logics" _describe_ data, meaning that it can include a greater understanding of the data, and not simply how it is structured. This is how the mathematical foundation description logics rests upon can naturally lead to inference and entailment via algebraic manipulation. All of this is well understood by LLMs.
 
-Conversely, UML and SHACL describe structure. Neither provide sufficient descriptions of data to imply a defined set of entailments. SHACL-AF (SHACL Advanced Features) includes SHACL Rules, which do allow for entailments, but these are a mechanism of forward-chained rules, rather than a description of why something is entailed. Such a description may be inferred from SHACL-AF, but is not directly described. For instance, OWL can declare `TransitiveObjectProperty(:ancestor)`, while SHACL-AF would use the structure like:
+Conversely, UML and SHACL describe structure. Neither provide sufficient descriptions of data to imply a defined set of entailments. SHACL-AF (SHACL Advanced Features) includes SHACL Rules, which do allow for entailments, but these are a mechanism of forward-chained rules, rather than a description of why something is entailed. Such a description may be inferred from SHACL-AF, but is not directly described. For instance, OWL can declare `TransitiveObjectProperty(:ancestor)`, while SHACL-AF would use the structure like the following Turtle (TTL):
 ```ttl
 :AncestorShape a sh:NodeShape ;
                sh:targetSubjectsOf :ancestor ;
@@ -81,4 +81,64 @@ OWL can use multiple representations to unambiguously mean the same thing. This 
 
 The first claim by the model is not quite right, since models do not reason using mathematical symbols like this. However, it may be providing a rough analogy. Models reason by converting surface form into attention structures, which are then manipulated before being returned to a surface form again. Given the training dataset, those internal structures are very likely mapped closely onto the specific semantics of the mathematical symbols that are so prevalent in the training dataset.
 
-Taken together, this implies that using DL directly may be even better aligned than using OFN.
+Taken together, this implies that using DL directly may be even better aligned than using OFN. An additional benefit is that DL syntax uses fewer tokens than the same expressions in Turtle or OFN. [An example](https://github.com/quoll/DLe/blob/main/example/token_counter.py) of using the tiktoken tokenizer on various descriptions of the same information results in:
+| Syntax | Token Count |
+|:-------|:-----------:|
+| English prose | 77 |
+| OFN | 138 |
+| TTL | 189 |
+| DL  | 69  |
+
+### Limitations of OWL and DL
+#### DL
+While most of DL is expressible in OWL, there are a couple of limitations.
+
+As with many mathematical notations, there is no formal standard for Description Logic. However, there is a general consensus for most of the operators. The book ["Introduction to Description Logic"](https://www.cambridge.org/core/books/an-introduction-to-description-logic/6D329698AFC2E6C6C5C15801ED9B6D07 " by Baader, Horrocks, Lutz, and Sattler") defines a specific [syntax and semantics for DL](https://github.com/quoll/DLe/wiki/3.-DL-Semantics) (Appendix), along with the relationship to OWL (Chapter 8). This project has adopted this book for the standard syntax.
+
+One specified element of this DL that does not appear in OWL is the _Predicate Restriction_ expression. This defines a restriction class in which a series of data properties on an instance are passed as arguments to a predicate function, and every entity which results in this predicate being `true` is a member of the class. This is a useful construct, but depends on external predicates that are outside of the scope of DL. How these predicates are defined is not considered by OWL either, which is one reason the predicate restriction operator does not appear in OWL.
+
+#### OWL
+In the other direction, OWL has several properties that go beyond what appears in DL:
+* OWL allows annotations. These are typically text, and can be connected to any object described in OWL, including other annotations.
+* The `HasKey` operator. This specifies a set of properties, both data properties and object properties, which can be used together to uniquely identify an entity. DL can only describe unique identification like this when using a single property.
+* Facets. OWL defines a set of datatype operators that it borrows from [XSD](https://www.w3.org/TR/xmlschema11-2/) which can be used to define value space restriction. This is similar to the predicate classes in DL, though not as flexible.
+
+#### OWL Validity
+OWL is not just a serialization of DL: it also defines a set of specific semantics and capabilities. These capabilities have been selected specifically to ensure that calculating entailments from OWL models will be decidable. This means that there are some constructs that may be syntactically valid in OWL, but are illegal. However, that does not mean that these illegal constructions are not useful. They are just not allowable in a system that needs to remain decidable in the general case.
+
+OWL goes even further, providing various sets of limited functionality call [_Profiles_](https://www.w3.org/TR/owl2-profiles/) that have been selected to ensure efficient reasoning and entailment for various types of applications. For instance, the "RL" profile was created to ensure efficient processing via a forward chained rules engine. The other recognized profiles are "EL" and "QL".
+
+The purpose of this project is to describe data rather than to provide a framework for entailment. Therefore DL allows descriptions that are explicitly illegal in OWL. For instance:
+```
+parent ∘ parent⁻ ⊑ sibling
+Irref(sibling)
+```
+This says that following the property chain `parent` followed by `parent⁻` (where `parent⁻` is synonymous with a "child" property) leads to a `sibling` relationship. However, to avoid declaring entities with a parent to be their own sibling, the `sibling` property is also declared to be irreflexive. The technical reason this is illegal in OWL is because property chains are "complex" properties, and this type of property cannot be declared as irreflexive.
+
+A more practical consideration in this particular case is that the first expression entails parented entities to be their own sibling, but then a new statement makes that entailment invalid. Because OWL uses the "Open World Assumption" (OWA), any valid statement cannot be made invalid by adding additional statements to the model.
+
+Rules like what cannot apply to complex properties must be followed in OWL. But DL is not concerned with "decidability". Instead, it is a syntax with semantics. This allows DL to use any sort of construct to describe data, regardless of whether or not it can be computed.
+
+### Extensions
+DLe attempts to use all of DL, as defined by the Appendix in [_Intro to DL_](https://www.cambridge.org/core/books/an-introduction-to-description-logic/6D329698AFC2E6C6C5C15801ED9B6D07 " by Baader, Horrocks, Lutz, and Sattler"). This includes the predicate statements that are not included in OWL. However, this requires predicates that are defined outside of the system. This requires a mechanism for defining the predicates that users need.
+
+#### Predicates
+Predicates are function that return a boolean value. This implies that the function can be defined as a statement in logic. Following the principle that LLMs already understand DL, DLe should try to adopt a syntax that LLMs will already understand. Since DLe is already a logic syntax, using First Order Logic (FOL) is a relatively natural extension. Indeed, when prose descriptions are presented to an LLM working with DL, they will naturally emit FOL expressions for these predicates.
+
+Some of the basic operations in FOL:
+| Operation | FOL Syntax |
+|:----------|:----------:|
+| `AND`     | ⋀ |
+| `OR`      | ⋁ |
+| `NOT`     | ¬ |
+
+Obtaining boolean values to combine with these operations will often come from the basic numeric operations of: less-than, less-than-or-equal, greater-than, greater-than-or-equal, equal, not-equal. This is often represented using the symbols of <, ≤, >, ≥, =, ≠. Models self report that they have good alignment with _function-style_ syntax that uses the labels: `lt`, `le`, `gt`, `ge`, `eq`, `ne`. For instance `le(a,b)` will return true when `a ≤ b`.
+
+It is also reasonable to ask LLMs to interpret basic functions that are not explicitly defined. A good example of this is `now()`, with the expectation that it will return a timestamp. Leaning on other standards also works well, such as ISO-8601 for time periods. This was discovered as LLMs created these expressions by themselves. Consequently, LLMs naturally respond well to expressions like `addDuration(now(), P1Y)` to define a timestamp 1 year from the current time.
+
+Predicates definitions still need to be distinct from other DLe constructs, but follow a similar structure. Multiple LLMs all agreed that predicate definitions should not use the `equivalent` operation (≡) of class definitions, nor should they use equality (=), since this has a different connotation again. The recommended symbol for these definitions is the "equals by definition" operation: ≝.
+
+The predicate syntax that DLe has arrived at is:
+```
+withinNextYear(x) ≝ now() < x ∧ x < addDuration(now(), P1Y)
+```
