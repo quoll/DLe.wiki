@@ -138,7 +138,34 @@ It is also reasonable to ask LLMs to interpret basic functions that are not expl
 
 Predicates definitions still need to be distinct from other DLe constructs, but follow a similar structure. Multiple LLMs all agreed that predicate definitions should not use the `equivalent` operation (≡) of class definitions, nor should they use equality (=), since this has a different connotation again. The recommended symbol for these definitions is the "equals by definition" operation: ≝.
 
-The predicate syntax that DLe has arrived at is:
+The predicate syntax that DLe has adopted is:
 ```
 withinNextYear(x) ≝ now() < x ∧ x < addDuration(now(), P1Y)
 ```
+
+#### Annotations
+OWL has a broad annotation system, which allows labels, descriptions, history, and other metadata, to be attached to any element described in an ontology, or even to the ontology itself. Given that annotations like this can provide valuable semantics for an LLM, this is an important feature to include.
+
+Conversely, since DL is a mathematical syntax, annotations are not defined. Text books and academic papers do sometimes align notes or comments next to formulae, often using a different font to indicate to the reader the nature of the comment. However, this is a typesetting convention, and has not been considered a part of DL syntax.
+
+DLe uses a predefined subset of annotation properties to incorporate the OWL implementation of annotations. These are commands that all begin with `@`. Inline comments using the `#` character are also supported, since this is a very common approach to ad-hoc annotation in most files. These commands are mapped to common OWL annotation properties:
+
+| Command  | OWL Annotation Property |
+|:---------|:-----------------------:|
+| `@label` | `rdfs:label` |
+| `@doc` | `rdfs:comment` |
+| `@db` | `rdfs:isDefinedBy` |
+| `@storage` | `rdfs:seeAlso` |
+| `@ann` _iri_ | _iri_ |
+| `#` | dle:comment |
+
+Models need not consider which specific OWL annotation property is being employed by these annotations, but the property will become significant if a DLe is converted to another OWL syntax.
+
+The `#` style of commenting works differently to the other annotations. Rather than specifying the resource that is being annotated, comments are based on location in the file. Since OWLAPI does not maintain the order of expressions, this style of annotation attaches itself to the nearest appropriate resource:
+
+| Location | Attached Resource |
+|----------|-------------------|
+| Start of line | The next resource |
+| Trailing after a statement | The preceding resource |
+
+_Note: Comments at the end of a file have no resources following them, and will be discarded._
