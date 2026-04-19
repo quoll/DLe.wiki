@@ -157,7 +157,7 @@ DLe uses a predefined subset of annotation properties to incorporate the OWL imp
 | `@db` | `rdfs:isDefinedBy` |
 | `@storage` | `rdfs:seeAlso` |
 | `@ann` _iri_ | _iri_ |
-| `#` | dle:comment |
+| `#` | `dle:comment` |
 
 Models need not consider which specific OWL annotation property is being employed by these annotations, but the property will become significant if a DLe is converted to another OWL syntax.
 
