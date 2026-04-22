@@ -81,7 +81,7 @@ OWL can use multiple representations to unambiguously mean the same thing. This 
 
 The first claim by the model is not quite right, since models do not reason using mathematical symbols like this. However, it may be providing a rough analogy. Models reason by converting surface form into attention structures, which are then manipulated before being returned to a surface form again. Given the training dataset, those internal structures are very likely mapped closely onto the specific semantics of the mathematical symbols that are so prevalent in the training dataset.
 
-Taken together, this implies that using DL directly may be even better aligned than using OFN. An additional benefit is that DL syntax uses fewer tokens than the same expressions in Turtle or OFN. [An example](https://github.com/quoll/DLe/blob/main/example/token_counter.py) of using the tiktoken tokenizer on various descriptions of the same information results in:
+Taken together, this implies that using DL directly may be even better aligned than using OFN. An additional benefit is that DL syntax uses fewer tokens than the same expressions in Turtle or OFN. [An example](https://github.com/quoll/DLe/blob/main/example/token_counter.py) of using the tiktoken tokenizer on various expressions of a simple class constraint results in:
 | Syntax | Token Count |
 |:-------|:-----------:|
 | English prose | 77 |
