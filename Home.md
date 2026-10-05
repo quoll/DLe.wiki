@@ -114,7 +114,7 @@ This is both easier to read, and has a much better token count.
 ## Extensions to DL
 
 DLe introduces a small number of extensions:
- * ≝ (U+225D) for defining symbols or predicates (outside DL semantics)
+ * ≝ (U+225D) for defining symbols, predicates, or class definitions with free variables (outside DL semantics)
  * predicate restrictions of the form `∃r₁,…,rₙ.P` (over multiple role values)
  * annotations (e.g. `@label`, `@db`) for metadata and database mapping
 
