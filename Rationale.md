@@ -95,7 +95,11 @@ While most of DL is expressible in OWL, there are a couple of limitations.
 
 As with many mathematical notations, there is no formal standard for Description Logic. However, there is a general consensus for most of the operators. The book ["Introduction to Description Logic"](https://www.cambridge.org/core/books/an-introduction-to-description-logic/6D329698AFC2E6C6C5C15801ED9B6D07 " by Baader, Horrocks, Lutz, and Sattler") defines a specific [syntax and semantics for DL](https://github.com/quoll/DLe/wiki/3.-DL-Semantics) (Appendix), along with the relationship to OWL (Chapter 8). This project has adopted this book for the standard syntax.
 
-One specified element of this DL that does not appear in OWL is the _Predicate Restriction_ expression. This defines a restriction class in which a series of data properties on an instance are passed as arguments to a predicate function, and every entity which results in this predicate being `true` is a member of the class. This is a useful construct, but depends on external predicates that are outside of the scope of DL. How these predicates are defined is not considered by OWL either, which is one reason the predicate restriction operator does not appear in OWL.
+Elements of this DL that do not appear in OWL are the _Predicate Restriction_ and _Role Value Map_ expressions.
+
+A _Predicate Restriction_ defines a restriction class in which a series of data properties on an instance are passed as arguments to a predicate function, and every entity which results in this predicate being `true` is a member of the class. This is a useful construct, but depends on external predicates that are outside of the scope of DL. How these predicates are defined is not considered by OWL either, which is one reason the predicate restriction operator does not appear in OWL.
+
+A _Role Value Map_ expression specifies a role (simple, or complex) on an entity which must reference the same value as another role. (Not yet available in DLe 0.5.0).
 
 #### OWL
 In the other direction, OWL has several properties that go beyond what appears in DL:
@@ -128,8 +132,8 @@ Predicates are function that return a boolean value. This implies that the funct
 Some of the basic operations in FOL:
 | Operation | FOL Syntax |
 |:----------|:----------:|
-| `AND`     | ⋀ |
-| `OR`      | ⋁ |
+| `AND`     | ∧ |
+| `OR`      | ∨ |
 | `NOT`     | ¬ |
 
 Obtaining boolean values to combine with these operations will often come from the basic numeric operations of: less-than, less-than-or-equal, greater-than, greater-than-or-equal, equal, not-equal. This is often represented using the symbols of <, ≤, >, ≥, =, ≠. Models self report that they have good alignment with _function-style_ syntax that uses the labels: `lt`, `le`, `gt`, `ge`, `eq`, `ne`. For instance `le(a,b)` will return true when `a ≤ b`.
